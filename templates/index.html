@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>главная</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<!-- Yandex.Metrika counter -->
+<script type="text/javascript">
+    (function(m,e,t,r,i,k,a){
+        m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+        m[i].l=1*new Date();
+        for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+    })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=114746243', 'ym');
+
+    ym(114746243, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+</script>
+<noscript><div><img src="https://mc.yandex.ru/watch/114746243" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+<!-- /Yandex.Metrika counter -->
+    <div class="index_page">
+        <!-- Блок с фоновой картинкой -->
+        <div class="hero-section" style="background-image: url('{{ url_main_picture }}');">
+            <header class="site-header">
+                <div class="logo">E. ДВОРНИКОВА</div>
+                <nav class="nav-menu">
+                    <a href="/about">Обо мне</a>
+                    <a class="button_phone" href="tel:+79852107955">+7 (985) 210-79-55</a>
+                </nav>
+            </header>
+            <!-- Внутренний контейнер для текста (чтобы текст не растягивался на весь экран) -->
+            <div class="hero-content">
+                <div class="services-becouse-me">
+                    <h1>{{ main_text }}</h1>
+                </div>
+                <h4>{{ second_text }}</h4>
+                <a href="#contact-form" class="button"><button style="background-color: #F97316;">Записаться</button></a>
+            </div>
+        </div>
+        <h1 style="color: #1E3A8A;">Кто я?</h1>
+            <div class="services">
+                    <img src="/static/images/2.jpg" width="500px" height="450" alt="" />
+                    <br><br>
+                    <h1>Меня зовут Екатерина Дворникова. Более 27 лет я помогаю собственникам бизнеса находить скрытые резервы. Основатель консалтинговой компании «Дворникова и Партнеры», наставник предпринимателей, бизнес-коуч с международной сертификацией. Регулярный эксперт на РЕН ТВ, МОСКВА 24, МИР, ТВЦ и РБК. Автор более 120 статей. Лидер и ментор сообщества "PRO Женщин".</h1>
+            </div>
+        <h1 style="color: #1E3A8A;">мой путь в консалтинге</h1>
+        <div class="services-his">
+       <div class="timeline-horizontal">
+    <!-- Сама линия -->
+    <div class="timeline-line"></div>
+
+    <!-- Блоки с этапами -->
+    <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-content">
+            <h3>2004 год. Точка отсчёта</h3>
+            <p>регистрация ООО "Дворникова и Партнеры" и первый крупный клиент</p>
+        </div>
+    </div>
+    <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-content">
+            <h3>Кризис 2008, который стал возможностью.</h3>
+            <p>переход на проектную работу, работаю одна как експерт</p>
+        </div>
+    </div>
+    <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-content">
+            <h3>сейчас</h3>
+            <p>я работаю с предпринимателями, у которых уже есть реальный, «земной» бизнес, помогаю навести в нём порядок.</p>
+        </div>
+    </div>
+</div>
+            <a href="/history_me" class="button"><button style="background-color: #F97316;">подробная история</button></a>
+            </div>
+        <br><br><br>
+        {% for r in result_blocks %}
+            {% if r.Name == "Миссия, ценности и принципы" %}
+                <h1 style="color: #1E3A8A;">{{ r.Name}}</h1>
+                <div class="services" style="background-color: #FFFFFF; flex-direction: column;">
+                    {% for nad in r.Values %}
+                    {% if nad.Name == "Ценности и принципы" %}
+                    <h1 style="font-weight: 450; color: #F97316;">{{ nad.Name }}</h1>
+                        <div class="services">
+                            {% for i in nad.Val %}
+                            <div class="services" style="background-color: #FFFFFF; flex-direction: column;">
+                                <img src="{{ i.url }}" alt="" class="product-img">
+                                <h1>{{ i.Name }}</h1>
+                                <h3>{{ i.Val }} </h3>
+                            </div>
+                            {% endfor %}
+                        </div>
+                    {% else %}
+                        <div class="services">
+                            <h1 style="font-weight: 450; color: #F97316;">{{ nad.Name }}</h1>
+                            <br><br><br>
+                            <h3>{{ nad.Val }}</h3>
+                        </div>
+                    {% endif %}
+                {% endfor %}
+                </div>
+                <br><br><br>
+            {% else %}
+            <h1 style="color: #1E3A8A;">{{ r.Name}}</h1>
+            <div class="services" style="background-color: #FFFFFF;">
+                {% for nad in r.Values %}
+                <div class="service">
+                    <h1 style="font-weight: 450; color: #F97316;">{{ nad.Name }}</h1>
+                    {% if nad.Name == "Фокус на вашу пользу" %}
+                    <br><br><br>
+                    {% endif %}
+                    <h3>{{ nad.Val }}</h3>
+                </div>
+                {% endfor %}
+                </div>
+                <br><br><br>
+            {% endif %}
+        {% endfor %}
+        <h1 style="color: #1E3A8A;">статьи</h1>
+        <div class="slider-container">
+    <div class="slider-track" id="slider">
+        {% for s in stats %}
+            <div class="slide slide-2">
+                <div class="slide-text">
+                    <p>{{ s.Name }}</p>
+                </div>
+            </div>
+            {% endfor %}
+            </div>
+            <button class="slider-btn prev" onclick="moveSlide(-1)">&#10094;</button>
+            <button class="slider-btn next" onclick="moveSlide(1)">&#10095;</button>
+        </div>
+        <h1 id="contact-form" style="color: #1E3A8A;">оставить заявку</h1>
+         <form action="/add_zay" method="post">
+            <input type="text" name="name" placeholder="введите имя" required>
+            <button type="submit" style="background-color: #F97316;">оставить заявку</button>
+        </form>
+        <div class="unbord">
+            <h3>© 2026 Е. ДВОРНИКОВА</h3>
+            <h3>email: почта. телефон: dkatya@dvornikova.ru</h3>
+        </div>
+    </div>
+</body>
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+    const slider = document.getElementById("slider");
+    const slides = document.querySelectorAll(".slide");
+    let currentIndex = 0;
+
+    // Функция для переключения слайдов
+    window.moveSlide = function(direction) {
+        currentIndex += direction;
+
+        // Если ушли за границы, возвращаемся в начало/конец
+        if (currentIndex >= slides.length) currentIndex = 0;
+        if (currentIndex < 0) currentIndex = slides.length - 1;
+
+        // Прокручиваем
+        const scrollAmount = currentIndex * slider.clientWidth;
+        slider.scrollTo({
+            left: scrollAmount,
+            behavior: "smooth"
+        });
+    };
+
+    // Автопрокрутка
+    let autoPlay = setInterval(() => window.moveSlide(1), 1);
+
+    // Останавливаем автопрокрутку при клике на кнопки
+    document.querySelectorAll('.slider-btn').forEach(btn => {
+        btn.addEventListener('click', () => clearInterval(autoPlay));
+    });
+});
+</script>
+</html>

@@ -1,0 +1,37 @@
+{% if r.Name == "Мой подход" %}
+            <div class="services" style="background-color: #FFFFFF;">
+                {% for nad in r.Values %}
+                <div class="service">
+                    <h1 style="font-weight: 450; color: #F97316;">{{ nad.Name }}</h1>
+                    {% if nad.Name == "Партнёрство и Win-Win" %}
+                    <br>
+                    {% endif %}
+                    <h3>{{ nad.Val }}</h3>
+                </div>
+                {% endfor %}
+                </div>
+                <br><br><br>
+            {% elif r.Name == "Моя миссия" %}
+            <div class="services" style="flex-direction: column;">
+                {% for nad in r.Values %}
+                <div class="services">
+                    <h1 style="font-weight: 450; color: #F97316; white-space: nowrap;">{{ nad.Name }}</h1>
+                    <h3>{{ nad.Val }}</h3>
+                </div>
+                {% endfor %}
+            </div>
+            <br><br><br>
+            {% else %}
+            <div class="services" style="background-color: #FFFFFF;">
+                {% for nad in r.Values %}
+                <div class="service">
+                    <h1 style="font-weight: 450; color: #F97316;">{{ nad.Name }}</h1>
+                    {% if nad.Name == "Партнёрство и Win-Win" %}
+                    <br>
+                    {% endif %}
+                    <h3>{{ nad.Val }}</h3>
+                </div>
+                {% endfor %}
+            </div>
+            <br><br><br>
+            {% endif %}

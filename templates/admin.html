@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>админ понель</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="card">
+        <a href="/" class="button"><button>просмотр</button></a>
+        <h1>админ понель</h1>
+        <h1>главная картика:</h1>
+        <img src="{{ url_main_picture }}" class="director_img">
+        <br>
+        <br>
+        <a href="/edit/main_picture" class="button"><button>изменить картинку</button></a>
+        <form action="/edit_main_text" method="post">
+            <div class="services">
+                <input type="text" name="main_text1" placeholder="{{ main_text }}" required>
+                <button type="submit">изменить основной</button>
+            </div>
+        </form>
+        <form action="/edit_second_text" method="post">
+            <div class="services">
+                <input type="text" name="second_text1" placeholder="{{ second_text }}" required>
+                <button type="submit">изменить второстепенный</button>
+            </div>
+        </form>
+        {% for r in result_blocks %}
+            <h1>{{ r.Name}}</h1>
+            <div class="services">
+                {% for nad in r.Values %}
+                    <div class="service">
+                    <h1 style="font-weight: 450;">{{ nad.Name }}</h1>
+                    <h3>{{ nad.Val }}</h3>
+                </div>
+                {% endfor %}
+            </div>
+            <a href="edit/{{ r.ID }}" class="button"><button>удалить</button></a>
+        {% endfor %}
+        <br><br>
+        <a href="add" class="button"><button>добавить блок</button></a>
+        <div class="slider-container">
+    <div class="slider-track" id="slider">
+        {% for s in stats %}
+            <div class="slide slide-2 ">
+                <div class="slide-text">
+                    <p>{{ s.Name }}</p>
+                    <a href="del_stat_def/{{ s.ID }}" class="button"><button>удалить</button></a>
+                </div>
+            </div>
+            {% endfor %}
+            </div>
+            <button class="slider-btn prev" onclick="moveSlide(-1)">&#10094;</button>
+            <button class="slider-btn next" onclick="moveSlide(1)">&#10095;</button>
+        </div>
+        <a href="add_stats_url" class="button"><button>добавить статью</button></a>
+        <br><br>
+        <h1>список заявок</h1>
+        <div class="service">
+                {% for z in zayvki %}
+                    <h1>{{ z }}</h1>
+                {% endfor %}
+        </div>
+     </div>
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+    const slider = document.getElementById("slider");
+    const slides = document.querySelectorAll(".slide");
+    let currentIndex = 0;
+
+    // Функция для переключения слайдов
+    window.moveSlide = function(direction) {
+        currentIndex += direction;
+
+        // Если ушли за границы, возвращаемся в начало/конец
+        if (currentIndex >= slides.length) currentIndex = 0;
+        if (currentIndex < 0) currentIndex = slides.length - 1;
+
+        // Прокручиваем
+        const scrollAmount = currentIndex * slider.clientWidth;
+        slider.scrollTo({
+            left: scrollAmount,
+            behavior: "smooth"
+        });
+    };
+
+    // Автопрокрутка
+    let autoPlay = setInterval(() => window.moveSlide(1), 1);
+
+    // Останавливаем автопрокрутку при клике на кнопки
+    document.querySelectorAll('.slider-btn').forEach(btn => {
+        btn.addEventListener('click', () => clearInterval(autoPlay));
+    });
+});
+</script>
+</body>
+</html>
